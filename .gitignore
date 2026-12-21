@@ -8,3 +8,6 @@ build/
 __pycache__/
 instance/
 
+# Compiled output and macOS files
+bin/
+.DS_Store
