@@ -17,6 +17,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class JwtService {
 
+    private static final int MIN_KEY_BYTES = 32;
+
     private final SecretKey signingKey;
     private final long expirationHours;
 
@@ -24,10 +26,13 @@ public class JwtService {
         @Value("${app.jwt.secret}") String secret,
         @Value("${app.jwt.expiration-hours}") long expirationHours
     ) {
-        String normalizedSecret = secret.length() < 32
-            ? secret + "equipment-rental-secret-key"
-            : secret;
-        this.signingKey = Keys.hmacShaKeyFor(normalizedSecret.getBytes(StandardCharsets.UTF_8));
+        byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
+        if (keyBytes.length < MIN_KEY_BYTES) {
+            throw new IllegalStateException(
+                "SECRET_KEY must be set to a random value of at least 32 characters. See the README."
+            );
+        }
+        this.signingKey = Keys.hmacShaKeyFor(keyBytes);
         this.expirationHours = expirationHours;
     }
 
