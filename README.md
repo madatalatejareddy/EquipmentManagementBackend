@@ -54,11 +54,16 @@ src/main/java/com/teja/backend/
 **You need:** Java 21 and MySQL 8 running locally.
 
 1. Copy `.env.example` to `.env` and set your MySQL user and password. The database `equipment_rental_db` is created automatically if it does not exist.
-2. Start the API:
+2. Set `SECRET_KEY` in `.env` to your own random key. It signs the login tokens, so keep it private and never commit it. To generate one:
+   ```bash
+   python -c "import secrets; print(secrets.token_hex(32))"
+   ```
+   The API will not start if the key is missing or shorter than 32 characters.
+3. Start the API:
    ```bash
    ./gradlew bootRun        # Windows: gradlew.bat bootRun
    ```
-3. Check it is running: open `http://localhost:3000/api/health`.
+4. Check it is running: open `http://localhost:3000/api/health`.
 
 On first start the app adds two demo accounts **for local testing only**:
 
